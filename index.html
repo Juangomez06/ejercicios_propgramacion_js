@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10 Ejercicios de JavaScript - Lógica de Programación</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="nav">
+  <span class="nav-title">⚡ Ejercicios de Lógica en JavaScript</span>
+  <div class="progress-dots" id="dots"></div>
+  <span class="slide-counter" id="counter">1 / 22</span>
+</nav>
+
+<div class="slides-wrap" id="slidesWrap">
+
+<!-- ===== SLIDE 1: PORTADA ===== -->
+  <div class="slide active" id="s1">
+    <div class="hero">
+      <div class="hero-emoji">🧩</div>
+      <h1>10 Ejercicios de<br>Lógica en JavaScript</h1>
+      <p style="color:var(--text2)">Del 1 al 10, cada vez un poco más difícil. ¡Piensa antes de ver la solución!</p>
+      <div class="hero-chips">
+        <span class="chip">📂 Plantilla base</span>
+        <span class="chip">➕ Suma</span>
+        <span class="chip">🔀 Condicionales</span>
+        <span class="chip">🔁 Bucles</span>
+        <span class="chip">📝 Strings</span>
+        <span class="chip">🧮 Arrays</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SLIDE 2: PLANTILLA BASE ===== -->
+  <div class="slide" id="s2">
+    <div class="slide-badge badge-purple">Plantilla base</div>
+    <h2>📂 Plantilla para empezar a programar</h2>
+    
+    <p style="margin-bottom:20px;">
+      Crea una carpeta con <strong>tres archivos</strong>. Solo modificarás <code>script.js</code>. 
+      El nombre se pide <strong>una sola vez</strong> y los resultados se ven en pantalla.
+    </p>
+
+    <div class="cards cards-3" style="margin-bottom:20px;">
+      <div class="card" style="border-top:3px solid var(--coral);">
+        <div style="font-size:28px; margin-bottom:6px;">📄</div>
+        <h3>index.html</h3>
+        <p style="font-size:12px;">La página web.<br><strong>No se modifica.</strong></p>
+      </div>
+      <div class="card" style="border-top:3px solid var(--blue);">
+        <div style="font-size:28px; margin-bottom:6px;">🎨</div>
+        <h3>styles.css</h3>
+        <p style="font-size:12px;">Estilos visuales.<br><strong>No se modifica.</strong></p>
+      </div>
+      <div class="card" style="border-top:3px solid var(--teal);">
+        <div style="font-size:28px; margin-bottom:6px;">⚡</div>
+        <h3>script.js</h3>
+        <p style="font-size:12px;">La lógica.<br><strong>Aquí programas.</strong></p>
+      </div>
+    </div>
+
+    <!-- CÓDIGO index.html -->
+    <div style="background:var(--surface); border:1px solid var(--surface3); border-radius:var(--radius); padding:20px; margin-bottom:14px;">
+      <h3 style="color:var(--coral); margin-bottom:8px;">📄 Código de index.html</h3>
+      <pre style="margin:0; max-height:180px; overflow-y:auto; font-size:13px;"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Mi Programa&lt;/title&gt;
+  &lt;link rel="stylesheet" href="styles.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;🧩 Mi Programa en JavaScript&lt;/h1&gt;
+  &lt;div id="resultado" class="resultados"&gt;&lt;/div&gt;
+  &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </div>
+
+    <!-- CÓDIGO styles.css -->
+    <div style="background:var(--surface); border:1px solid var(--surface3); border-radius:var(--radius); padding:20px; margin-bottom:14px;">
+      <h3 style="color:var(--blue); margin-bottom:8px;">🎨 Código de styles.css</h3>
+      <pre style="margin:0; max-height:150px; overflow-y:auto; font-size:13px;"><code>body {
+  background: #0F0E1A;
+  color: #F0EEF8;
+  font-family: 'Space Grotesk', sans-serif;
+  padding: 40px;
+  text-align: center;
+}
+h1 { 
+  background: linear-gradient(135deg, #7F77DD, #1D9E75);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 40px;
+}
+.resultados {
+  background: #1A1830;
+  border: 1px solid #2D2850;
+  border-radius: 16px;
+  padding: 30px;
+  margin: 30px auto;
+  max-width: 600px;
+  text-align: left;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 16px;
+  line-height: 2;
+  color: #6ECFA0;
+  min-height: 50px;
+  word-break: break-word;
+}</code></pre>
+    </div>
+
+    <!-- CÓDIGO script.js -->
+    <div style="background:var(--surface); border:1px solid var(--surface3); border-radius:var(--radius); padding:20px; margin-bottom:14px;">
+      <h3 style="color:var(--teal); margin-bottom:8px;">⚡ Código de script.js (AQUÍ PROGRAMAS)</h3>
+      <pre style="margin:0; max-height:200px; overflow-y:auto; font-size:13px;"><code><span class="cmt">// Función para mostrar resultados en pantalla</span>
+<span class="kw">function</span> <span class="fn">mostrar</span>(<span class="var">mensaje</span>) {
+  <span class="kw">let</span> <span class="var">resultado</span> = <span class="fn">document</span>.<span class="fn">getElementById</span>(<span class="str">"resultado"</span>);
+  <span class="var">resultado</span>.<span class="var">innerHTML</span> = <span class="var">resultado</span>.<span class="var">innerHTML</span> + <span class="var">mensaje</span> + <span class="str">"&lt;br&gt;"</span>;
+}
+
+<span class="cmt">// Pedir nombre UNA SOLA VEZ</span>
+<span class="kw">let</span> <span class="var">nombre</span> = <span class="fn">prompt</span>(<span class="str">"¿Cómo te llamas?"</span>);
+<span class="fn">mostrar</span>(<span class="str">"👋 ¡Hola, "</span> + <span class="var">nombre</span> + <span class="str">"!"</span>);
+<span class="fn">mostrar</span>(<span class="str">"──────────────────"</span>);
+
+<span class="cmt">// ===== TUS EJERCICIOS AQUÍ =====</span>
+<span class="cmt">// Puedes usar prompt() para pedir datos</span>
+<span class="cmt">// y mostrar() para ver resultados</span></code></pre>
+    </div>
+
+    <div class="steps" style="margin-top:20px;">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h3>Crea la carpeta y los archivos</h3>
+          <p>En VS Code: <code>Archivo → Abrir carpeta</code>, crea una nueva y añade los 3 archivos.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h3>Copia HTML y CSS</h3>
+          <p>Pega el código de arriba. <strong>Estos archivos no se vuelven a tocar.</strong></p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h3>Programa en script.js</h3>
+          <p>Borra el ejemplo y escribe tu solución. El nombre ya está pedido, solo usas <code>mostrar()</code> para ver resultados.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h3>Abre en el navegador</h3>
+          <p>Doble clic en <code>index.html</code>. <strong>Los resultados se ven en la página, sin consola.</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==================== EJERCICIO 1 ==================== -->
+  <!-- Problema 1 -->
+  <div class="slide" id="s3">
+    <div class="slide-badge badge-purple">Ejercicio 1</div>
+    <h2>➕ Suma de dos números</h2>
+    <div class="problem-box">
+      <p><strong>📝 Enunciado:</strong> Crea un programa que pida dos números al usuario y muestre su suma.</p>
+      <p><strong>📥 Entrada:</strong> <code>5</code> y <code>3</code></p>
+      <p><strong>📤 Salida esperada:</strong> <code>La suma es: 8</code></p>
+    </div>
+    <p style="margin-top:20px; color:var(--text3);">💡 <em>Intenta resolverlo en tu cuaderno o editor antes de pasar a la solución.</em></p>
+  </div>
+  <!-- Solución 1 -->
+  <div class="slide" id="s4">
+    <div class="slide-badge badge-purple">Ejercicio 1 · Solución</div>
+    <h2>✅ Suma de dos números</h2>
+    <pre><span class="cmt">// Pedir números al usuario (usando prompt en navegador)</span>
+<span class="kw">let</span> <span class="var">num1</span> = <span class="fn">parseFloat</span>(<span class="fn">prompt</span>(<span class="str">"Ingresa el primer número:"</span>));
+<span class="kw">let</span> <span class="var">num2</span> = <span class="fn">parseFloat</span>(<span class="fn">prompt</span>(<span class="str">"Ingresa el segundo número:"</span>));
+<span class="kw">let</span> <span class="var">suma</span> = <span class="var">num1</span> + <span class="var">num2</span>;
+<span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"La suma es: "</span> + <span class="var">suma</span>);</pre>
+    <p style="margin-top:12px; color:var(--text2);"><strong>📌 Explicación:</strong> Usamos <code>parseFloat()</code> para convertir el texto del <code>prompt()</code> a número y poder sumarlos.</p>
+  </div>
+
+  <!-- ==================== EJERCICIO 2 ==================== -->
+  <!-- Problema 2 -->
+  <div class="slide" id="s5">
+    <div class="slide-badge badge-teal">Ejercicio 2</div>
+    <h2>📏 El mayor de dos números</h2>
+    <div class="problem-box">
+      <p><strong>📝 Enunciado:</strong> Pide dos números y determina cuál es mayor, o si son iguales.</p>
+      <p><strong>📥 Entrada:</strong> <code>8</code> y <code>12</code></p>
+      <p><strong>📤 Salida esperada:</strong> <code>El mayor es: 12</code></p>
+    </div>
+    <p style="margin-top:20px; color:var(--text3);">💡 <em>Pista: usa <code>if...else if...else</code>.</em></p>
+  </div>
+  <!-- Solución 2 -->
+  <div class="slide" id="s6">
+    <div class="slide-badge badge-teal">Ejercicio 2 · Solución</div>
+    <h2>✅ El mayor de dos números</h2>
+    <pre><span class="kw">let</span> <span class="var">a</span> = <span class="fn">parseFloat</span>(<span class="fn">prompt</span>(<span class="str">"Número 1:"</span>));
+<span class="kw">let</span> <span class="var">b</span> = <span class="fn">parseFloat</span>(<span class="fn">prompt</span>(<span class="str">"Número 2:"</span>));
+
+<span class="kw">if</span> (<span class="var">a</span> > <span class="var">b</span>) {
+  <span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"El mayor es: "</span> + <span class="var">a</span>);
+} <span class="kw">else if</span> (<span class="var">b</span> > <span class="var">a</span>) {
+  <span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"El mayor es: "</span> + <span class="var">b</span>);
+} <span class="kw">else</span> {
+  <span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"Son iguales"</span>);
+}</pre>
+    <p style="margin-top:12px; color:var(--text2);">📌 <strong>Explicación:</strong> Comparamos con <code>&gt;</code> y cubrimos todos los casos posibles.</p>
+  </div>
+
+  <!-- ==================== EJERCICIO 3 ==================== -->
+  <!-- Problema 3 -->
+  <div class="slide" id="s7">
+    <div class="slide-badge badge-amber">Ejercicio 3</div>
+    <h2>🔢 ¿Par o impar?</h2>
+    <div class="problem-box">
+      <p><strong>📝 Enunciado:</strong> Pide un número entero y di si es par o impar.</p>
+      <p><strong>📥 Entrada:</strong> <code>7</code></p>
+      <p><strong>📤 Salida esperada:</strong> <code>El número 7 es impar</code></p>
+    </div>
+    <p style="margin-top:20px; color:var(--text3);">💡 <em>Pista: el operador módulo <code>%</code> da el resto de una división.</em></p>
+  </div>
+  <!-- Solución 3 -->
+  <div class="slide" id="s8">
+    <div class="slide-badge badge-amber">Ejercicio 3 · Solución</div>
+    <h2>✅ ¿Par o impar?</h2>
+    <pre><span class="kw">let</span> <span class="var">numero</span> = <span class="fn">parseInt</span>(<span class="fn">prompt</span>(<span class="str">"Ingresa un número entero:"</span>));
+
+<span class="kw">if</span> (<span class="var">numero</span> % <span class="num">2</span> === <span class="num">0</span>) {
+  <span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"El número "</span> + <span class="var">numero</span> + <span class="str">" es par"</span>);
+} <span class="kw">else</span> {
+  <span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"El número "</span> + <span class="var">numero</span> + <span class="str">" es impar"</span>);
+}</pre>
+    <p style="margin-top:12px; color:var(--text2);">📌 <strong>Explicación:</strong> Si <code>numero % 2</code> es igual a <code>0</code>, significa que es divisible por 2, por lo tanto, par.</p>
+  </div>
+
+  <!-- ==================== EJERCICIO 4 ==================== -->
+  <!-- Problema 4 -->
+  <div class="slide" id="s9">
+    <div class="slide-badge badge-green">Ejercicio 4</div>
+    <h2>✖️ Tabla de multiplicar</h2>
+    <div class="problem-box">
+      <p><strong>📝 Enunciado:</strong> Pide un número y muestra su tabla de multiplicar del 1 al 10.</p>
+      <p><strong>📥 Entrada:</strong> <code>5</code></p>
+      <p><strong>📤 Salida esperada:</strong> <code>5 x 1 = 5</code> … <code>5 x 10 = 50</code></p>
+    </div>
+    <p style="margin-top:20px; color:var(--text3);">💡 <em>Pista: necesitas un bucle <code>for</code>.</em></p>
+  </div>
+  <!-- Solución 4 -->
+  <div class="slide" id="s10">
+    <div class="slide-badge badge-green">Ejercicio 4 · Solución</div>
+    <h2>✅ Tabla de multiplicar</h2>
+    <pre><span class="kw">let</span> <span class="var">tabla</span> = <span class="fn">parseInt</span>(<span class="fn">prompt</span>(<span class="str">"¿Qué tabla quieres ver?"</span>));
+
+<span class="kw">for</span> (<span class="kw">let</span> <span class="var">i</span> = <span class="num">1</span>; <span class="var">i</span> <= <span class="num">10</span>; <span class="var">i</span>++) {
+  <span class="fn">console</span>.<span class="fn">log</span>(<span class="var">tabla</span> + <span class="str">" x "</span> + <span class="var">i</span> + <span class="str">" = "</span> + (<span class="var">tabla</span> * <span class="var">i</span>));
+}</pre>
+    <p style="margin-top:12px; color:var(--text2);">📌 <strong>Explicación:</strong> El bucle <code>for</code> repite 10 veces, mostrando cada línea de la tabla.</p>
+  </div>
+
+  <!-- ==================== EJERCICIO 5 ==================== -->
+  <!-- Problema 5 -->
+  <div class="slide" id="s11">
+    <div class="slide-badge badge-coral">Ejercicio 5</div>
+    <h2>🔁 Factorial de un número</h2>
+    <div class="problem-box">
+      <p><strong>📝 Enunciado:</strong> Calcula el factorial de un número entero positivo. El factorial de n (n!) es el producto de todos los números de 1 hasta n.</p>
+      <p><strong>📥 Entrada:</strong> <code>5</code></p>
+      <p><strong>📤 Salida esperada:</strong> <code>El factorial de 5 es 120</code></p>
+    </div>
+    <p style="margin-top:20px; color:var(--text3);">💡 <em>Pista: usa un acumulador que multiplique en cada vuelta del bucle.</em></p>
+  </div>
+  <!-- Solución 5 -->
+  <div class="slide" id="s12">
+    <div class="slide-badge badge-coral">Ejercicio 5 · Solución</div>
+    <h2>✅ Factorial de un número</h2>
+    <pre><span class="kw">let</span> <span class="var">n</span> = <span class="fn">parseInt</span>(<span class="fn">prompt</span>(<span class="str">"Ingresa un número entero positivo:"</span>));
+<span class="kw">let</span> <span class="var">factorial</span> = <span class="num">1</span>;
+
+<span class="kw">for</span> (<span class="kw">let</span> <span class="var">i</span> = <span class="num">1</span>; <span class="var">i</span> <= <span class="var">n</span>; <span class="var">i</span>++) {
+  <span class="var">factorial</span> = <span class="var">factorial</span> * <span class="var">i</span>;  <span class="cmt">// también: factorial *= i;</span>
+}
+<span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"El factorial de "</span> + <span class="var">n</span> + <span class="str">" es "</span> + <span class="var">factorial</span>);</pre>
+    <p style="margin-top:12px; color:var(--text2);">📌 <strong>Explicación:</strong> Empezamos con <code>factorial = 1</code>. En cada vuelta multiplicamos por <code>i</code>. Así, para n=5: 1*1=1, 1*2=2, 2*3=6, 6*4=24, 24*5=120.</p>
+  </div>
+
+  <!-- ==================== EJERCICIO 6 ==================== -->
+  <!-- Problema 6 -->
+  <div class="slide" id="s13">
+    <div class="slide-badge badge-blue">Ejercicio 6</div>
+    <h2>🔤 Contar vocales en una cadena</h2>
+    <div class="problem-box">
+      <p><strong>📝 Enunciado:</strong> Pide una palabra o frase y cuenta cuántas vocales tiene (a, e, i, o, u).</p>
+      <p><strong>📥 Entrada:</strong> <code>"Hola Mundo"</code></p>
+      <p><strong>📤 Salida esperada:</strong> <code>La frase tiene 4 vocales</code></p>
+    </div>
+    <p style="margin-top:20px; color:var(--text3);">💡 <em>Pista: recorre cada carácter con un <code>for</code> y verifica si es vocal.</em></p>
+  </div>
+  <!-- Solución 6 -->
+  <div class="slide" id="s14">
+    <div class="slide-badge badge-blue">Ejercicio 6 · Solución</div>
+    <h2>✅ Contar vocales</h2>
+    <pre><span class="kw">let</span> <span class="var">texto</span> = <span class="fn">prompt</span>(<span class="str">"Ingresa una palabra o frase:"</span>).<span class="fn">toLowerCase</span>();
+<span class="kw">let</span> <span class="var">contador</span> = <span class="num">0</span>;
+<span class="kw">const</span> <span class="var">vocales</span> = <span class="str">"aeiou"</span>;
+
+<span class="kw">for</span> (<span class="kw">let</span> <span class="var">i</span> = <span class="num">0</span>; <span class="var">i</span> < <span class="var">texto</span>.<span class="var">length</span>; <span class="var">i</span>++) {
+  <span class="kw">if</span> (<span class="var">vocales</span>.<span class="fn">includes</span>(<span class="var">texto</span>[<span class="var">i</span>])) {
+    <span class="var">contador</span>++;
+  }
+}
+<span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"La frase tiene "</span> + <span class="var">contador</span> + <span class="str">" vocales"</span>);</pre>
+    <p style="margin-top:12px; color:var(--text2);">📌 <strong>Explicación:</strong> Convertimos a minúsculas, luego recorremos cada letra. Si está en la cadena <code>"aeiou"</code>, incrementamos el contador.</p>
+  </div>
+
+  <!-- ==================== EJERCICIO 7 ==================== -->
+  <!-- Problema 7 -->
+  <div class="slide" id="s15">
+    <div class="slide-badge badge-purple">Ejercicio 7</div>
+    <h2>🔄 Invertir una cadena</h2>
+    <div class="problem-box">
+      <p><strong>📝 Enunciado:</strong> Pide una palabra y devuélvela invertida. Ejemplo: "hola" → "aloh".</p>
+      <p><strong>📥 Entrada:</strong> <code>"javascript"</code></p>
+      <p><strong>📤 Salida esperada:</strong> <code>tpircsavaj</code></p>
+    </div>
+    <p style="margin-top:20px; color:var(--text3);">💡 <em>Pista: puedes recorrer la cadena de atrás hacia adelante y construir una nueva.</em></p>
+  </div>
+  <!-- Solución 7 -->
+  <div class="slide" id="s16">
+    <div class="slide-badge badge-purple">Ejercicio 7 · Solución</div>
+    <h2>✅ Invertir una cadena</h2>
+    <pre><span class="kw">let</span> <span class="var">original</span> = <span class="fn">prompt</span>(<span class="str">"Ingresa una palabra:"</span>);
+<span class="kw">let</span> <span class="var">invertida</span> = <span class="str">""</span>;
+
+<span class="kw">for</span> (<span class="kw">let</span> <span class="var">i</span> = <span class="var">original</span>.<span class="var">length</span> - <span class="num">1</span>; <span class="var">i</span> >= <span class="num">0</span>; <span class="var">i</span>--) {
+  <span class="var">invertida</span> = <span class="var">invertida</span> + <span class="var">original</span>[<span class="var">i</span>];
+}
+<span class="fn">console</span>.<span class="fn">log</span>(<span class="var">invertida</span>);
+
+<span class="cmt">// Alternativa con métodos de array:</span>
+<span class="cmt">// let invertida = original.split("").reverse().join("");</span></pre>
+    <p style="margin-top:12px; color:var(--text2);">📌 <strong>Explicación:</strong> Empezamos desde el último carácter (<code>length-1</code>) y vamos agregando al resultado. También se muestra el método con <code>reverse()</code>.</p>
+  </div>
+
+  <!-- ==================== EJERCICIO 8 ==================== -->
+  <!-- Problema 8 -->
+  <div class="slide" id="s17">
+    <div class="slide-badge badge-teal">Ejercicio 8</div>
+    <h2>🔢 ¿Es número primo?</h2>
+    <div class="problem-box">
+      <p><strong>📝 Enunciado:</strong> Determina si un número entero positivo es primo (solo divisible por 1 y por sí mismo).</p>
+      <p><strong>📥 Entrada:</strong> <code>17</code> → <code>17 es primo</code></p>
+      <p><strong>📥 Entrada:</strong> <code>15</code> → <code>15 no es primo</code></p>
+    </div>
+    <p style="margin-top:20px; color:var(--text3);">💡 <em>Pista: prueba divisores desde 2 hasta la raíz cuadrada del número.</em></p>
+  </div>
+  <!-- Solución 8 -->
+  <div class="slide" id="s18">
+    <div class="slide-badge badge-teal">Ejercicio 8 · Solución</div>
+    <h2>✅ ¿Es número primo?</h2>
+    <pre><span class="kw">let</span> <span class="var">num</span> = <span class="fn">parseInt</span>(<span class="fn">prompt</span>(<span class="str">"Ingresa un número entero positivo:"</span>));
+<span class="kw">let</span> <span class="var">esPrimo</span> = <span class="num">true</span>;
+
+<span class="kw">if</span> (<span class="var">num</span> <= <span class="num">1</span>) {
+  <span class="var">esPrimo</span> = <span class="num">false</span>;
+} <span class="kw">else</span> {
+  <span class="kw">for</span> (<span class="kw">let</span> <span class="var">i</span> = <span class="num">2</span>; <span class="var">i</span> <= <span class="fn">Math</span>.<span class="fn">sqrt</span>(<span class="var">num</span>); <span class="var">i</span>++) {
+    <span class="kw">if</span> (<span class="var">num</span> % <span class="var">i</span> === <span class="num">0</span>) {
+      <span class="var">esPrimo</span> = <span class="num">false</span>;
+      <span class="kw">break</span>;
+    }
+  }
+}
+<span class="fn">console</span>.<span class="fn">log</span>(<span class="var">num</span> + (<span class="var">esPrimo</span> ? <span class="str">" es primo"</span> : <span class="str">" no es primo"</span>));</pre>
+    <p style="margin-top:12px; color:var(--text2);">📌 <strong>Explicación:</strong> Suponemos que es primo. Luego probamos divisores desde 2 hasta √num. Si encontramos uno que divida exactamente, no es primo y salimos con <code>break</code>.</p>
+  </div>
+
+  <!-- ==================== EJERCICIO 9 ==================== -->
+  <!-- Problema 9 -->
+  <div class="slide" id="s19">
+    <div class="slide-badge badge-amber">Ejercicio 9</div>
+    <h2>🔢 Ordenar array de menor a mayor</h2>
+    <div class="problem-box">
+      <p><strong>📝 Enunciado:</strong> Dado un array de números desordenados, ordénalos de menor a mayor (sin usar <code>sort()</code>).</p>
+      <p><strong>📥 Entrada:</strong> <code>[5, 2, 9, 1, 5, 6]</code></p>
+      <p><strong>📤 Salida esperada:</strong> <code>[1, 2, 5, 5, 6, 9]</code></p>
+    </div>
+    <p style="margin-top:20px; color:var(--text3);">💡 <em>Pista: usa el algoritmo de la burbuja (bubble sort).</em></p>
+  </div>
+  <!-- Solución 9 -->
+  <div class="slide" id="s20">
+    <div class="slide-badge badge-amber">Ejercicio 9 · Solución</div>
+    <h2>✅ Ordenar array (burbuja)</h2>
+    <pre><span class="kw">let</span> <span class="var">arr</span> = [<span class="num">5</span>, <span class="num">2</span>, <span class="num">9</span>, <span class="num">1</span>, <span class="num">5</span>, <span class="num">6</span>];
+<span class="kw">let</span> <span class="var">n</span> = <span class="var">arr</span>.<span class="var">length</span>;
+
+<span class="kw">for</span> (<span class="kw">let</span> <span class="var">i</span> = <span class="num">0</span>; <span class="var">i</span> < <span class="var">n</span> - <span class="num">1</span>; <span class="var">i</span>++) {
+  <span class="kw">for</span> (<span class="kw">let</span> <span class="var">j</span> = <span class="num">0</span>; <span class="var">j</span> < <span class="var">n</span> - <span class="var">i</span> - <span class="num">1</span>; <span class="var">j</span>++) {
+    <span class="kw">if</span> (<span class="var">arr</span>[<span class="var">j</span>] > <span class="var">arr</span>[<span class="var">j</span> + <span class="num">1</span>]) {
+      <span class="cmt">// Intercambiar elementos</span>
+      <span class="kw">let</span> <span class="var">temp</span> = <span class="var">arr</span>[<span class="var">j</span>];
+      <span class="var">arr</span>[<span class="var">j</span>] = <span class="var">arr</span>[<span class="var">j</span> + <span class="num">1</span>];
+      <span class="var">arr</span>[<span class="var">j</span> + <span class="num">1</span>] = <span class="var">temp</span>;
+    }
+  }
+}
+<span class="fn">console</span>.<span class="fn">log</span>(<span class="var">arr</span>); <span class="cmt">// [1, 2, 5, 5, 6, 9]</span></pre>
+    <p style="margin-top:12px; color:var(--text2);">📌 <strong>
+            <p style="margin-top:12px; color:var(--text2);">📌 <strong>Explicación:</strong> El algoritmo burbuja compara pares de elementos adyacentes y los intercambia si están desordenados. Repite hasta ordenar todo.</p>
+  </div>
+
+  <!-- ==================== EJERCICIO 10 ==================== -->
+  <!-- Problema 10 -->
+  <div class="slide" id="s21">
+    <div class="slide-badge badge-coral">Ejercicio 10</div>
+    <h2>🔍 Buscar un elemento en un array</h2>
+    <div class="problem-box">
+      <p><strong>📝 Enunciado:</strong> Pide al usuario un número y busca si existe en un array predefinido. Muestra "Encontrado" o "No encontrado".</p>
+      <p><strong>📥 Array:</strong> <code>[3, 7, 12, 19, 25]</code></p>
+      <p><strong>📥 Entrada:</strong> <code>12</code></p>
+      <p><strong>📤 Salida esperada:</strong> <code>El número 12 fue encontrado</code></p>
+    </div>
+    <p style="margin-top:20px; color:var(--text3);">💡 <em>Pista: recorre el array y compara cada elemento. Usa <code>break</code> para salir cuando lo encuentres.</em></p>
+  </div>
+  <!-- Solución 10 -->
+  <div class="slide" id="s22">
+    <div class="slide-badge badge-coral">Ejercicio 10 · Solución</div>
+    <h2>✅ Buscar elemento en array</h2>
+    <pre><span class="kw">const</span> <span class="var">numeros</span> = [<span class="num">3</span>, <span class="num">7</span>, <span class="num">12</span>, <span class="num">19</span>, <span class="num">25</span>];
+<span class="kw">let</span> <span class="var">buscar</span> = <span class="fn">parseInt</span>(<span class="fn">prompt</span>(<span class="str">"¿Qué número quieres buscar?"</span>));
+<span class="kw">let</span> <span class="var">encontrado</span> = <span class="num">false</span>;
+
+<span class="kw">for</span> (<span class="kw">let</span> <span class="var">i</span> = <span class="num">0</span>; <span class="var">i</span> < <span class="var">numeros</span>.<span class="var">length</span>; <span class="var">i</span>++) {
+  <span class="kw">if</span> (<span class="var">numeros</span>[<span class="var">i</span>] === <span class="var">buscar</span>) {
+    <span class="var">encontrado</span> = <span class="num">true</span>;
+    <span class="kw">break</span>;
+  }
+}
+
+<span class="kw">if</span> (<span class="var">encontrado</span>) {
+  <span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"El número "</span> + <span class="var">buscar</span> + <span class="str">" fue encontrado"</span>);
+} <span class="kw">else</span> {
+  <span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"El número "</span> + <span class="var">buscar</span> + <span class="str">" no fue encontrado"</span>);
+}</pre>
+    <p style="margin-top:12px; color:var(--text2);">📌 <strong>Explicación:</strong> Recorremos el array y comparamos cada elemento. Si encontramos coincidencia, ponemos <code>encontrado = true</code> y salimos del bucle con <code>break</code>. Al final mostramos el resultado según la variable booleana.</p>
+  </div>
+
+</div><!-- /slides-wrap -->
+
+<div class="bottom-nav">
+  <button class="nav-btn nav-prev" id="prevBtn" onclick="goSlide(-1)" disabled>← Anterior</button>
+  <button class="nav-btn nav-next" id="nextBtn" onclick="goSlide(1)">Siguiente →</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
